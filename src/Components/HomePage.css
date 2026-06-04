@@ -1,0 +1,210 @@
+/* Mickey Mouse Clock Container */
+.mickey-mouse-section {
+  position: relative;
+}
+
+.mickey-clock {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  background: linear-gradient(135deg, #0ea5e9, #3b82f6);
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  animation: color-change 4s ease-in-out infinite alternate;
+  transform-style: preserve-3d;
+  box-shadow: 0 10px 30px rgba(14, 165, 233, 0.3);
+  outline: 3px solid transparent;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.mickey-clock:hover {
+  outline: 3px solid #60a5fa;
+  box-shadow: 0 15px 40px rgba(14, 165, 233, 0.5);
+  transform: scale(1.05);
+}
+
+.mickey-clock .ears {
+  transform: translateZ(-10px);
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  background: linear-gradient(135deg, #0ea5e9, #3b82f6);
+  border-radius: 50%;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+  animation: color-change 4s ease-in-out infinite alternate;
+}
+
+.mickey-clock .left-ear {
+  top: -20px;
+  left: -20px;
+}
+
+.mickey-clock .right-ear {
+  top: -20px;
+  right: -20px;
+}
+
+.mickey-clock .face {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.mickey-clock .time {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 0.75rem;
+  letter-spacing: 0.5px;
+}
+
+/* Initial Message Styling */
+.initial-message {
+  font-size: 0.75rem;
+  color: #64748b;
+  text-align: center;
+  font-weight: 500;
+  max-width: 250px;
+  margin: 0.25rem auto 0;
+}
+
+/* Animation keyframes for initial message */
+@keyframes initial-message-animation {
+  0% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.5;
+  }
+}
+
+/* Fortune Message Tooltip */
+.mickey-clock::after {
+  content: attr(data-fortune);
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%) translateY(-5px);
+  background: linear-gradient(135deg, #1e293b, #0f172a);
+  color: white;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.3s, visibility 0.3s;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  z-index: 10;
+  margin-bottom: 8px;
+}
+
+.mickey-clock:hover::after {
+  opacity: 1;
+  visibility: visible;
+  animation: popup-top 1.5s forwards, vanish-sound 5s;
+}
+
+/* Arrow for tooltip */
+.mickey-clock::before {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%) translateY(0px);
+  border-width: 6px;
+  border-style: solid;
+  border-color: #1e293b transparent transparent transparent;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.3s, visibility 0.3s;
+  z-index: 10;
+}
+
+.mickey-clock:hover::before {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Animation keyframes for color change */
+@keyframes color-change {
+  0% {
+    background: linear-gradient(135deg, #0ea5e9, #3b82f6);
+  }
+  50% {
+    background: linear-gradient(135deg, #8b5cf6, #d946ef);
+  }
+  100% {
+    background: linear-gradient(135deg, #0ea5e9, #3b82f6);
+  }
+}
+
+/* Keyframes for fortune message popup animation */
+@keyframes popup-top {
+  0% {
+    transform: translateX(-50%) translateY(0px);
+    opacity: 0;
+  }
+  10% {
+    transform: translateX(-50%) translateY(-5px);
+    opacity: 1;
+  }
+  90% {
+    transform: translateX(-50%) translateY(-5px);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(-50%) translateY(0px);
+    opacity: 0;
+  }
+}
+
+/* Sound effect for fortune message */
+@keyframes vanish-sound {
+  100% {
+    /* Sound handled by JS */
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .mickey-clock {
+    width: 100px;
+    height: 100px;
+  }
+
+  .mickey-clock .ears {
+    width: 50px;
+    height: 50px;
+  }
+
+  .mickey-clock .left-ear {
+    top: -25px;
+    left: -25px;
+  }
+
+  .mickey-clock .right-ear {
+    top: -25px;
+    right: -25px;
+  }
+
+  .mickey-clock .time {
+    font-size: 0.875rem;
+  }
+}
+
